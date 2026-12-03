@@ -8,7 +8,7 @@
 :root{--bg:#0a0618;--bg2:#1a0f3d;--card:rgba(24,14,58,.8);--line:rgba(212,175,55,.28);--txt:#f7f1e3;--mut:#c4b8dc;--red:#b3123f;--blue:#e8c766;--gold:#f0cf75}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
 html{scroll-behavior:smooth}
-body{background:var(--bgimg);background-size:200% 200%;animation:dusk 24s ease-in-out infinite alternate;color:var(--txt);min-height:100vh;overflow-x:hidden}
+body{background:radial-gradient(circle at 50% -10%,#3b1d6e,#150a33 55%,#07030f);background-size:200% 200%;animation:dusk 24s ease-in-out infinite alternate;color:var(--txt);min-height:100vh;overflow-x:hidden}
 @keyframes dusk{to{background-position:100% 100%}}
 #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
 .stars i{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.3;animation:tw 3s infinite alternate;z-index:0}
@@ -18,7 +18,7 @@ body{background:var(--bgimg);background-size:200% 200%;animation:dusk 24s ease-i
 @keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .byline{position:relative;z-index:2;text-align:center;padding:10px;font-size:14px;letter-spacing:.5px;background:linear-gradient(90deg,var(--red),#7b2cbf,var(--blue));font-weight:bold}
 header,.hero,.categories,.container,footer,.tools{position:relative;z-index:2}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:var(--hd);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:rgba(18,15,38,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--txt)}
 .brand svg{width:46px;height:46px;transition:.3s;filter:drop-shadow(0 0 8px var(--red))}
 .brand:hover svg{transform:rotate(15deg) scale(1.12)}
@@ -27,12 +27,11 @@ header{display:flex;justify-content:space-between;align-items:center;padding:16p
 nav a{color:var(--txt);text-decoration:none;margin-left:18px;font-size:14px;opacity:.85}
 nav a:hover{color:var(--blue)}
 .hero{text-align:center;padding:70px 20px 50px}
-.hero h1{font-size:clamp(30px,5vw,50px);margin-bottom:14px;text-shadow:0 0 30px rgba(76,201,255,.4)}
-.hero h1 em{font-style:normal;color:var(--red)}
+.hero h1{font-size:clamp(30px,5vw,50px);margin-bottom:14px}
 .hero p{color:var(--mut);line-height:1.8;max-width:620px;margin:auto}
-.search{margin:26px auto 0;max-width:560px;display:flex;box-shadow:0 0 30px rgba(255,59,92,.25);border-radius:12px}
+.search{margin:26px auto 0;max-width:560px;display:flex;border-radius:12px}
 .search input{flex:1;padding:16px;border:none;outline:none;border-radius:12px 0 0 12px;font-size:15px;background:#fff;color:#111}
-.search button{padding:0 24px;background:var(--red);color:#fff;border:none;border-radius:0 12px 12px 0;cursor:pointer;font-weight:bold}
+.search button{padding:0 24px;border:none;border-radius:0 12px 12px 0;cursor:pointer;font-weight:bold}
 .tools{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:0 7% 10px}
 .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;text-align:center;backdrop-filter:blur(8px);min-width:230px}
 .tool h4{font-size:13px;color:var(--mut);margin-bottom:8px;font-weight:normal}
@@ -47,106 +46,88 @@ nav a:hover{color:var(--blue)}
 @keyframes tk{to{transform:translateX(-100%)}}
 .categories{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:28px 5% 8px}
 .categories button{background:var(--card);color:var(--txt);border:1px solid var(--line);padding:11px 20px;border-radius:25px;cursor:pointer;transition:.25s}
-.categories button.active,.categories button:hover{background:var(--blue);color:#0e0b20;box-shadow:0 0 18px rgba(76,201,255,.5)}
+.categories button.active,.categories button:hover{color:#0e0b20;box-shadow:0 0 18px rgba(212,175,55,.5)}
 .container{padding:30px 7%}
 .section-title{font-size:26px;margin-bottom:24px}
 .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
 .news-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;backdrop-filter:blur(8px);transition:.3s;position:relative}
-.news-card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 10px 30px rgba(255,59,92,.25)}
+.news-card:hover{transform:translateY(-6px);box-shadow:0 10px 34px rgba(212,175,55,.3)}
 .news-card svg.img{display:block;width:100%;height:150px}
 .body{padding:20px}
 .tag{display:inline-block;background:rgba(76,201,255,.15);color:var(--blue);padding:5px 12px;border-radius:20px;font-size:12px;margin-bottom:12px}
 .new{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px;animation:pl 1.6s infinite}
 @keyframes pl{50%{box-shadow:0 0 0 7px rgba(255,59,92,0)}0%{box-shadow:0 0 0 0 rgba(255,59,92,.7)}}
-.news-card h3{font-size:19px;margin-bottom:10px}
+.news-card h3{font-size:19px;margin-bottom:10px;line-height:1.4}
 .news-card p{color:var(--mut);font-size:14px;line-height:1.7}
 .date{color:var(--gold);font-size:12px;margin:14px 0}
-.row{display:flex;gap:10px;align-items:center}
-.read{background:var(--red);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold}
-.read:hover{background:#ff6b86}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.read{padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold}
 .bm,.sh{background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14px}
 .bm.on{color:var(--gold);border-color:var(--gold)}
-.no-news{color:var(--mut);text-align:center;grid-column:1/-1;padding:30px}
+.no-news{color:var(--mut);text-align:center;grid-column:1/-1;padding:30px;font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;color:var(--mut);line-height:1.6}
 .steps b{display:block;color:var(--txt);margin-bottom:6px;font-size:16px}
-.tg{text-align:center;background:linear-gradient(135deg,rgba(255,59,92,.25),rgba(76,201,255,.2));border:1px solid var(--line);border-radius:20px;padding:40px 20px}
-.tg a{display:inline-block;margin-top:16px;background:#229ed9;color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold}
+.tg{text-align:center;border:1px solid var(--line);border-radius:20px;padding:40px 20px}
+.tg a{display:inline-block;margin-top:16px;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold}
 footer{text-align:center;padding:30px;background:rgba(10,8,24,.8);color:var(--mut);margin-top:50px;line-height:1.8}
 footer strong{color:var(--blue)}
-.fab{position:fixed;right:20px;bottom:20px;z-index:30;width:72px;height:72px;border-radius:50%;background:#1c1740;border:2px solid var(--red);display:grid;place-items:center;box-shadow:0 0 24px rgba(255,59,92,.7);animation:fl 3s ease-in-out infinite}
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;width:72px;height:72px;border-radius:50%;background:#1c1740;border:2px solid var(--red);display:grid;place-items:center;animation:fl 3s ease-in-out infinite}
 .fab svg{width:54px}
-.fab::after{content:"DM me";position:absolute;right:80px;background:#fff;color:#111;font-size:12px;font-weight:bold;padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:.2s}
-.fab:hover::after{opacity:1}
 @keyframes fl{50%{transform:translateY(-8px)}}
 @media(max-width:650px){header{flex-direction:column;gap:10px}nav a{margin:0 7px;font-size:12px}.container{padding:25px 5%}.thread{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 h1,h2,h3,.brand b{font-family:Georgia,"Palatino Linotype",serif;letter-spacing:.4px}
-.hero h1{background:linear-gradient(90deg,#fff3c4,#f0cf75,#c9962b,#f0cf75,#fff3c4);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 6s linear infinite}
-.hero h1 em{color:transparent}
+.hero h1{background:linear-gradient(90deg,#fff3c4,#f0cf75,#c9962b,#f0cf75,#fff3c4);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:200% 0}}
-.byline{background:linear-gradient(90deg,var(--p1),var(--p2),var(--p1));border-bottom:2px solid var(--gold);color:var(--gold)}
+.byline{background:linear-gradient(90deg,#5a0c24,#2d1465,#5a0c24);border-bottom:2px solid var(--gold);color:var(--gold)}
 header{border-bottom:2px solid var(--gold)}
 .section-title{display:flex;align-items:center;gap:14px;color:var(--gold)}
 .section-title::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
-.news-card,.tool,.steps div,.tp{border:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(212,175,55,.06),0 6px 24px rgba(0,0,0,.35)}
-.news-card:hover{border-color:var(--gold);box-shadow:0 10px 34px rgba(212,175,55,.3)}
-.read{background:linear-gradient(135deg,var(--a1),var(--a2));color:#1a0f3d}
-.read:hover{background:#ffe08a}
+.news-card,.tool,.steps div,.tp{box-shadow:inset 0 0 0 1px rgba(212,175,55,.06),0 6px 24px rgba(0,0,0,.35)}
+.read{background:linear-gradient(135deg,#f0cf75,#b8860b);color:#1a0f3d}
 .search{box-shadow:0 0 30px rgba(212,175,55,.3)}
-.search button{background:linear-gradient(135deg,var(--a1),var(--a2));color:#1a0f3d}
-.categories button.active,.categories button:hover,.lofi.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#1a0f3d;box-shadow:0 0 18px rgba(212,175,55,.5)}
+.search button{background:linear-gradient(135deg,#f0cf75,#b8860b);color:#1a0f3d}
+.categories button.active,.categories button:hover,.lofi.on{background:linear-gradient(135deg,#f0cf75,#b8860b)}
 .lofi{border-color:var(--gold)}
-.tg a{background:linear-gradient(135deg,var(--a1),var(--a2));color:#1a0f3d}
-.tg{background:linear-gradient(135deg,rgba(179,18,63,.3),rgba(212,175,55,.15));border-color:var(--gold)}
-.fab{border-color:var(--gold);box-shadow:0 0 24px rgba(212,175,55,.7)}
+.tg a{background:linear-gradient(135deg,#f0cf75,#b8860b);color:#1a0f3d}
+.tg{background:linear-gradient(135deg,rgba(179,18,63,.3),rgba(212,175,55,.15))}
+.fab{border-color:var(--gold)}
 footer{border-top:2px solid var(--gold)}
 .trend{position:relative;z-index:2;padding:34px 7% 0}
 .live{display:inline-flex;align-items:center;gap:6px;font-family:Arial;font-size:12px;background:#b3123f;color:#fff;padding:4px 10px;border-radius:20px;font-weight:bold}
 .live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pl 1.2s infinite}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-.tp{background:var(--card);border-radius:16px;padding:18px;backdrop-filter:blur(8px)}
+.tp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(8px)}
 .tp h3{color:var(--gold);margin-bottom:12px;font-size:18px}
 .tp a{display:block;text-decoration:none;color:var(--txt);padding:10px 0;border-top:1px solid rgba(212,175,55,.15);font-size:14px;line-height:1.5}
 .tp a:hover{color:var(--gold)}
 .tp a small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
 .tp .ld{color:var(--mut);font-size:13px;padding:12px 0}
 .upd{font-family:Arial;font-size:12px;color:var(--mut);margin-top:10px;text-align:right}
-.chatfab{position:fixed;left:20px;bottom:20px;z-index:40;width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,var(--p2),var(--red));font-size:30px;cursor:pointer;box-shadow:0 0 22px rgba(212,175,55,.6)}
-.chat{position:fixed;left:20px;bottom:96px;z-index:40;width:min(360px,calc(100vw - 40px));height:480px;max-height:70vh;display:flex;flex-direction:column;background:var(--p4);border:2px solid var(--gold);border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.chatfab{position:fixed;left:20px;bottom:20px;z-index:40;width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#3b1d6e,#b3123f);font-size:30px;cursor:pointer}
+.chat{position:fixed;left:20px;bottom:96px;z-index:40;width:min(360px,calc(100vw - 40px));height:480px;max-height:70vh;display:flex;flex-direction:column;background:#120a2b;border:2px solid var(--gold);border-radius:18px;overflow:hidden}
 .chat[hidden]{display:none}
-.ch{background:linear-gradient(90deg,var(--p1),var(--p2));padding:12px 14px;color:var(--gold);font-weight:bold;display:flex;justify-content:space-between}
+.ch{background:linear-gradient(90deg,#5a0c24,#2d1465);padding:12px 14px;color:var(--gold);font-weight:bold;display:flex;justify-content:space-between}
 .ch button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
 .cm{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55}
 .cm div{max-width:88%;padding:9px 12px;border-radius:12px}
-.cm .b{background:var(--p3);border:1px solid var(--line);align-self:flex-start}
-.cm .u{background:linear-gradient(135deg,var(--a1),var(--a2));color:#1a0f3d;align-self:flex-end}
+.cm .b{background:#241552;border:1px solid var(--line);align-self:flex-start}
+.cm .u{background:linear-gradient(135deg,#f0cf75,#b8860b);color:#1a0f3d;align-self:flex-end}
 .cm a{color:var(--gold)}
 .cm .u a{color:#1a0f3d}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
-.chips button{background:var(--p3);color:var(--gold);border:1px solid var(--line);border-radius:14px;padding:5px 10px;font-size:12px;cursor:pointer}
+.chips button{background:#241552;color:var(--gold);border:1px solid var(--line);border-radius:14px;padding:5px 10px;font-size:12px;cursor:pointer}
 .cf{display:flex;border-top:1px solid var(--line)}
 .cf input{flex:1;padding:13px;border:none;outline:none;background:#0a0618;color:#fff;font-size:14px}
 .cf button{background:var(--gold);color:#1a0f3d;border:none;padding:0 18px;font-weight:bold;cursor:pointer}
 @media(max-width:650px){.chat{bottom:90px}}
-
-:root{--a1:#f0cf75;--a2:#b8860b;--p1:#5a0c24;--p2:#2d1465;--p3:#241552;--p4:#120a2b;--hd:rgba(18,15,38,.7);--bgimg:radial-gradient(circle at 50% -10%,#3b1d6e,#150a33 55%,#07030f)}
-html[data-season=autumn]{--a1:#ffb347;--a2:#c1440e;--gold:#ffb347;--blue:#ffcc80;--red:#9d2b0c;--p1:#5c1a0b;--p2:#7a3b08;--p3:#3a1d12;--p4:#1f0f09;--hd:rgba(31,15,9,.78);--card:rgba(50,24,14,.82);--line:rgba(255,159,67,.32);--txt:#fff4e6;--mut:#e0c3a8;--bgimg:radial-gradient(circle at 50% -10%,#8a3b12,#3b160a 55%,#150805)}
-html[data-season=spring]{--a1:#ffb7d5;--a2:#d6477f;--gold:#ffc2dc;--blue:#ffd6e7;--red:#c2185b;--p1:#6b1241;--p2:#4a1d5e;--p3:#3a1a4a;--p4:#1d0f2b;--hd:rgba(29,15,43,.78);--card:rgba(50,22,66,.82);--line:rgba(255,183,213,.32);--bgimg:radial-gradient(circle at 50% -10%,#7a2a6a,#2c1245 55%,#12081f)}
-html[data-season=monsoon]{--a1:#7fdbff;--a2:#1e6fa8;--gold:#9fe8ff;--blue:#7fdbff;--red:#0b5394;--p1:#0a2a4a;--p2:#123f6b;--p3:#10294a;--p4:#07182c;--hd:rgba(7,24,44,.78);--card:rgba(12,38,68,.82);--line:rgba(127,219,255,.32);--txt:#eaf6ff;--mut:#a9c8de;--bgimg:radial-gradient(circle at 50% -10%,#1d4f7a,#0b2540 55%,#050d18)}
-html[data-season=autumn] .stars,html[data-season=spring] .stars{display:none}
-.seas{display:flex;gap:8px;justify-content:center}
-.seas button{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;font-size:20px;padding:6px 10px;cursor:pointer;transition:.2s}
-.seas button.on{background:linear-gradient(135deg,var(--a1),var(--a2));transform:scale(1.1)}
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 <div class="stars" id="stars"></div>
-
-<a class="thread" href="https://t.me/sahilmini_769" target="_blank" rel="noopener" title="DM Sahil on Telegram" aria-label="Telegram DM"><svg viewBox="0 0 40 40"><use href="#spider"/></svg></a>
-
+<a class="thread" href="https://t.me/sahilmini_769" target="_blank"><svg viewBox="0 0 40 40"><use href="#spider"/></svg></a>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="spider" viewBox="0 0 100 100">
 <circle cx="50" cy="50" r="46" fill="#1c1740" stroke="#ff3b5c" stroke-width="4"/>
@@ -154,43 +135,34 @@ html[data-season=autumn] .stars,html[data-season=spring] .stars{display:none}
 <g stroke="#ff3b5c" stroke-width="5" stroke-linecap="round" fill="none"><path d="M44 42L28 30M44 50L24 50M44 58L28 70M56 42L72 30M56 50L76 50M56 58L72 70"/></g>
 <ellipse cx="50" cy="52" rx="9" ry="14" fill="#ff3b5c"/><circle cx="50" cy="36" r="6" fill="#ff3b5c"/>
 </symbol></defs></svg>
-
-<div class="byline">⚡ By Sahil Khan &nbsp;•&nbsp; Telegram: <a href="https://t.me/sahilmini_769" target="_blank" rel="noopener" style="color:#fff">@sahilmini_769</a></div>
-
+<div class="byline">⚡ By Sahil Khan &nbsp;•&nbsp; Telegram: <a href="https://t.me/sahilmini_769" target="_blank" style="color:#fff">@sahilmini_769</a></div>
 <header>
-    <a class="brand" href="https://t.me/sahilmini_769" target="_blank" rel="noopener" title="DM Sahil on Telegram">
+    <a class="brand" href="https://t.me/sahilmini_769" target="_blank">
         <svg viewBox="0 0 100 100"><use href="#spider"/></svg>
         <span><b>SK MEDICAL NEWS</b><small>by Sahil Khan</small></span>
     </a>
     <nav><a href="#">Home</a><a href="#news">Latest News</a><a href="#saved">Saved</a><a href="#guide">Guide</a><a href="#connect">Contact</a></nav>
 </header>
-
 <section class="hero">
-    <div style="font-size:42px;filter:drop-shadow(0 0 12px #f0cf75)">👑</div><h1>Medical Exam <em>News Portal</em></h1>
+    <div style="font-size:42px">👑</div><h1>Medical Exam <em>News Portal</em></h1>
     <p>Your one-stop destination for NEET, Nursing, AIIMS &amp; Paramedical updates. Verified official links, one tap away.</p>
     <div class="search">
         <input type="text" id="searchInput" placeholder="Search exam notifications...">
         <button onclick="searchNews()">Search</button>
     </div>
 </section>
-
 <section class="trend" id="trending">
     <h2 class="section-title">🔥 Trending Now <span class="live"><i></i>LIVE</span></h2>
     <div class="tgrid" id="tgrid"></div>
     <div class="upd" id="upd">Loading latest headlines…</div>
 </section>
-
 <div class="tools">
-    <div class="tool"><h4>NEET UG 2027 countdown (expected, verify on NTA)</h4>
-        <div class="cd" id="cd"></div></div>
-    <div class="tool"><h4>Season theme</h4><div class="seas"><button data-s="winter" title="Winter">❄️</button><button data-s="autumn" title="Autumn">🍂</button><button data-s="spring" title="Spring">🌸</button><button data-s="monsoon" title="Monsoon">🌧️</button></div></div>
+    <div class="tool"><h4>NEET UG 2027 countdown (expected, verify on NTA)</h4><div class="cd" id="cd"></div></div>
     <div class="tool lofi" id="lofi" role="button" tabindex="0">🎧 Lofi mode: Off</div>
     <div class="tool"><h4>Saved notifications</h4><b id="savedCount" style="font-size:26px;color:var(--gold)">0</b></div>
 </div>
-
-<div class="ticker"><div id="tkr">🔔 NEET UG 2027 updates upcoming &nbsp;•&nbsp; ❄️ UP CNET 2027 notification awaited &nbsp;•&nbsp; 🏥 AIIMS BSc Nursing &amp; Paramedical updates &nbsp;•&nbsp; ✅ Always verify on official websites &nbsp;•&nbsp; 💬 Join Telegram: @sahilmini_769</div></div>
-
-<div class="categories">
+<div class="ticker"><div id="tkr">🔔 Loading live news…</div></div>
+<div class="categories" id="saved">
     <button class="active" onclick="filterNews('All',this)">All Updates</button>
     <button onclick="filterNews('NEET',this)">NEET UG</button>
     <button onclick="filterNews('Nursing',this)">Nursing</button>
@@ -198,139 +170,155 @@ html[data-season=autumn] .stars,html[data-season=spring] .stars{display:none}
     <button onclick="filterNews('Paramedical',this)">Paramedical</button>
     <button onclick="filterNews('Saved',this)">⭐ Saved</button>
 </div>
-
 <section class="container" id="news">
     <h2 class="section-title">Latest Notifications 🔔</h2>
-    <div class="news-grid" id="newsGrid"></div>
+    <div class="news-grid" id="newsGrid"><div class="no-news">⏳ Live news load ho rahi hai…</div></div>
 </section>
-
+<section class="container" id="official">
+    <h2 class="section-title">📌 Official Portals</h2>
+    <div class="news-grid" id="officialGrid"></div>
+</section>
 <section class="container" id="guide">
     <h2 class="section-title">How to use this portal</h2>
     <div class="steps">
-        <div><b>1. Pick your exam</b>Use the category buttons or search to find updates fast.</div>
-        <div><b>2. Save with ⭐</b>Saved cards stay on your device, even after you close the site.</div>
-        <div><b>3. Open official site</b>Every card links to the official portal. Check dates there.</div>
-        <div><b>4. Ask Sahil</b>Tap the spider logo to message Sahil directly on Telegram.</div>
+        <div><b>1. Pick your exam</b>Category buttons ya search se updates dhoondo.</div>
+        <div><b>2. Save with ⭐</b>Saved cards device pe rehte hain, site band karne ke baad bhi.</div>
+        <div><b>3. Open official site</b>Har card official portal pe le jaata hai. Dates wahan check karo.</div>
+        <div><b>4. Ask Sahil</b>Spider logo pe tap karke Telegram pe message karo.</div>
     </div>
 </section>
-
 <section class="container" id="about">
     <h2 class="section-title">About SK Medical News</h2>
-    <p style="color:var(--mut);line-height:1.8;max-width:800px">SK Medical News is an educational information portal for exam notifications, admission updates, important dates and official links for medical entrance aspirants. Created and maintained by Sahil Khan.</p>
+    <p style="color:var(--mut);line-height:1.8;max-width:800px">SK Medical News ek educational portal hai NEET, Nursing, AIIMS aur Paramedical aspirants ke liye. News Google News aur GDELT se automatically aati hai. Official dates ke liye hamesha official website check karein. Created by Sahil Khan.</p>
 </section>
-
 <section class="container" id="connect">
     <div class="tg">
         <h2>Got a question or an update to share?</h2>
         <p style="color:var(--mut);margin-top:8px">Message Sahil Khan directly on Telegram.</p>
-        <a href="https://t.me/sahilmini_769" target="_blank" rel="noopener">✈️ @sahilmini_769</a>
+        <a href="https://t.me/sahilmini_769" target="_blank">✈️ @sahilmini_769</a>
     </div>
 </section>
-
 <footer>
     <p>© 2026 <strong>SK Medical News Portal</strong></p>
-    <p>Created by Sahil Khan &nbsp;|&nbsp; Telegram: <a href="https://t.me/sahilmini_769" target="_blank" rel="noopener" style="color:var(--blue)">@sahilmini_769</a></p>
+    <p>Created by Sahil Khan &nbsp;|&nbsp; Telegram: <a href="https://t.me/sahilmini_769" target="_blank" style="color:var(--blue)">@sahilmini_769</a></p>
     <p>Always verify notifications on official websites.</p>
 </footer>
-
-<a class="fab" href="https://t.me/sahilmini_769" target="_blank" rel="noopener" aria-label="DM Sahil Khan on Telegram"><svg viewBox="0 0 100 100"><use href="#spider"/></svg></a>
-
-<button class="chatfab" id="chatFab" aria-label="Open SK Assistant">🤖</button>
+<a class="fab" href="https://t.me/sahilmini_769" target="_blank"><svg viewBox="0 0 100 100"><use href="#spider"/></svg></a>
+<button class="chatfab" id="chatFab">🤖</button>
 <div class="chat" id="chat" hidden>
-  <div class="ch"><span>👑 SK Assistant</span><button id="chatX" aria-label="Close">✕</button></div>
+  <div class="ch"><span>👑 SK Assistant</span><button id="chatX">✕</button></div>
   <div class="cm" id="cm"></div>
   <div class="chips" id="chips"></div>
   <form class="cf" id="cf"><input id="ci" placeholder="Kuch poochiye..." autocomplete="off"><button>Send</button></form>
 </div>
 
 <script>
-/* ---------- Exam illustrations (inline SVG, no external images) ---------- */
+/* ========== SVG ART (per-category images) ========== */
 const art={
 NEET:'<defs><linearGradient id="gN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#5a189a"/></linearGradient></defs><rect width="400" height="150" fill="url(#gN)"/><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M150 45v35a35 35 0 0070 0V45M185 115v8a25 25 0 0050 0v-20"/></g><circle cx="260" cy="95" r="11" fill="none" stroke="#ffd166" stroke-width="6"/><path d="M290 40h60M290 62h40" stroke="#ffffff88" stroke-width="6" stroke-linecap="round"/>',
 Nursing:'<defs><linearGradient id="gU" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06d6a0"/><stop offset="1" stop-color="#118ab2"/></linearGradient></defs><rect width="400" height="150" fill="url(#gU)"/><rect x="170" y="35" width="60" height="80" rx="10" fill="#fff"/><path d="M200 50v50M175 75h50" stroke="#e63946" stroke-width="14"/><path d="M60 120q40-50 80 0M280 120q40-50 80 0" stroke="#ffffff77" stroke-width="5" fill="none"/>',
 AIIMS:'<defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc9ff"/><stop offset="1" stop-color="#3a0ca3"/></linearGradient></defs><rect width="400" height="150" fill="url(#gA)"/><g fill="#fff"><rect x="120" y="55" width="160" height="70"/><path d="M110 55L200 20l90 35z"/></g><g fill="#3a0ca3"><rect x="135" y="70" width="18" height="55"/><rect x="170" y="70" width="18" height="55"/><rect x="212" y="70" width="18" height="55"/><rect x="247" y="70" width="18" height="55"/></g><path d="M200 28v18M191 37h18" stroke="#e63946" stroke-width="5"/>',
 Paramedical:'<defs><linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ef476f"/></linearGradient></defs><rect width="400" height="150" fill="url(#gP)"/><path d="M0 85h120l20-45 30 85 25-60 15 20h190" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="30" r="10" fill="#fff"/>'};
 
-const news=[
- {category:"NEET",title:"NEET UG 2027 Updates",description:"Check official announcements, application updates and examination information.",date:"Upcoming",link:"https://neet.nta.nic.in/",isNew:true},
- {category:"Nursing",title:"UP CNET 2027 Updates",description:"Get updates about Uttar Pradesh Combined Nursing Entrance Test.",date:"Upcoming",link:"https://abvmucet25.co.in/",isNew:true},
- {category:"AIIMS",title:"AIIMS BSc Nursing Updates",description:"Check AIIMS BSc Nursing admission notifications and examination details.",date:"Upcoming",link:"https://aiimsexams.ac.in/"},
- {category:"Paramedical",title:"AIIMS Paramedical Updates",description:"Explore entrance exam and admission information for paramedical courses.",date:"Upcoming",link:"https://aiimsexams.ac.in/"},
- {category:"Nursing",title:"State Nursing Admissions",description:"Find state-wise nursing entrance and admission information.",date:"Admission Updates",link:"https://indiannursingcouncil.org/"},
- {category:"NEET",title:"NEET Official Information",description:"Visit the NTA official portal for verified NEET announcements.",date:"Official Portal",link:"https://neet.nta.nic.in/"}
+/* ========== OFFICIAL PORTAL CARDS (static) ========== */
+const officialNews=[
+ {category:"NEET",title:"NEET UG 2027 Official",description:"NTA official portal – application, dates, admit card.",date:"Official Portal",link:"https://neet.nta.nic.in/",isNew:true},
+ {category:"NEET",title:"MCC Counselling",description:"Medical Counselling Committee – All India UG/PG counselling.",date:"Official Portal",link:"https://mcc.nic.in/"},
+ {category:"Nursing",title:"UP CNET 2027",description:"Uttar Pradesh Combined Nursing Entrance Test official updates.",date:"Official Portal",link:"https://abvmucet25.co.in/"},
+ {category:"Nursing",title:"Indian Nursing Council",description:"State-wise nursing entrance and admission information.",date:"Official Portal",link:"https://indiannursingcouncil.org/"},
+ {category:"AIIMS",title:"AIIMS BSc Nursing",description:"AIIMS BSc Nursing admission notifications and exam details.",date:"Official Portal",link:"https://aiimsexams.ac.in/"},
+ {category:"Paramedical",title:"AIIMS Paramedical",description:"AIIMS Paramedical entrance exam and admission updates.",date:"Official Portal",link:"https://aiimsexams.ac.in/"}
 ];
 
-let currentCategory="All";
-let saved=[];
+/* ========== STATE ========== */
+let liveNews=[], trend={}, currentCategory="All", saved=[];
 try{saved=JSON.parse(localStorage.getItem("skSaved")||"[]")}catch(e){}
 function persist(){try{localStorage.setItem("skSaved",JSON.stringify(saved))}catch(e){}document.getElementById("savedCount").textContent=saved.length}
 
-function displayNews(data){
- const grid=document.getElementById("newsGrid");
- if(!data.length){grid.innerHTML='<div class="no-news">No notifications found.</div>';return}
- grid.innerHTML=data.map(item=>{
-  const id=item.title, on=saved.includes(id);
-  return `<div class="news-card">
-   ${item.isNew?'<span class="new">NEW</span>':''}
-   <svg class="img" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${art[item.category]}</svg>
-   <div class="body">
-    <span class="tag">${item.category}</span>
-    <h3>${item.title}</h3><p>${item.description}</p>
-    <div class="date">${item.date}</div>
-    <div class="row">
-     <a class="read" href="${item.link}" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-     <button class="bm ${on?'on':''}" data-id="${id}" title="Save">${on?'★':'☆'}</button>
-     <button class="sh" data-t="${item.title}" data-l="${item.link}" title="Share">↗ Share</button>
-    </div></div></div>`}).join("");
+/* ========== RENDER ========== */
+function cardHTML(item){
+ const id=item.title, on=saved.includes(id);
+ return `<div class="news-card">
+  ${item.isNew?'<span class="new">NEW</span>':''}
+  <svg class="img" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${art[item.category]||art.NEET}</svg>
+  <div class="body">
+   <span class="tag">${item.category}</span>
+   <h3>${item.title}</h3><p>${item.description}</p>
+   <div class="date">${item.date}</div>
+   <div class="row">
+    <a class="read" href="${item.link}" target="_blank" rel="noopener noreferrer">Read ↗</a>
+    <button class="bm ${on?'on':''}" data-id="${id}">${on?'★':'☆'}</button>
+    <button class="sh" data-t="${item.title.replace(/"/g,'&quot;')}" data-l="${item.link}">↗ Share</button>
+   </div></div></div>`;
 }
-document.getElementById("newsGrid").addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.classList.contains("bm")){const id=b.dataset.id;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();searchNews()}
- if(b.classList.contains("sh")){const t=b.dataset.t+" - "+b.dataset.l+" (via SK Medical News, @sahilmini_769)";
-  if(navigator.share){navigator.share({title:b.dataset.t,text:t}).catch(()=>{})}else{window.open("https://t.me/share/url?url="+encodeURIComponent(b.dataset.l)+"&text="+encodeURIComponent(b.dataset.t),"_blank")}}
-});
-function filterNews(c,btn){currentCategory=c;document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");searchNews()}
+
+function displayOfficial(){
+ document.getElementById("officialGrid").innerHTML=officialNews.map(cardHTML).join("");
+}
+function displayLive(data){
+ const grid=document.getElementById("newsGrid");
+ if(!data.length){
+  grid.innerHTML='<div class="no-news">⏳ Live news load ho rahi hai… 30 sec baad refresh karo ya niche Official Portals dekho.</div>';
+  return;
+ }
+ grid.innerHTML=data.map(cardHTML).join("");
+}
+
+/* ========== CLICK HANDLERS ========== */
+function bindGrid(id){
+ document.getElementById(id).addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  if(b.classList.contains("bm")){
+   const id=b.dataset.id;
+   saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+   persist(); displayOfficial(); searchNews();
+  }
+  if(b.classList.contains("sh")){
+   const t=b.dataset.t+" - "+b.dataset.l+" (via SK Medical News)";
+   if(navigator.share){navigator.share({title:b.dataset.t,text:t}).catch(()=>{})}
+   else{window.open("https://t.me/share/url?url="+encodeURIComponent(b.dataset.l)+"&text="+encodeURIComponent(b.dataset.t),"_blank")}
+  }
+ });
+}
+
+/* ========== FILTER + SEARCH ========== */
+function filterNews(c,btn){
+ currentCategory=c;
+ document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active"); searchNews();
+}
 function searchNews(){
- const q=document.getElementById("searchInput").value.toLowerCase();
- displayNews(news.filter(i=>{
+ const q=(document.getElementById("searchInput").value||"").toLowerCase();
+ displayLive(liveNews.filter(i=>{
   const okC=currentCategory==="All"||(currentCategory==="Saved"?saved.includes(i.title):i.category===currentCategory);
-  return okC&&(i.title+i.description+i.category).toLowerCase().includes(q)}));
+  return okC&&(i.title+i.description+i.category).toLowerCase().includes(q);
+ }));
 }
 document.getElementById("searchInput").addEventListener("input",searchNews);
-persist();displayNews(news);
 
-/* ---------- Countdown (edit this date when NTA announces) ---------- */
+/* ========== COUNTDOWN ========== */
 const NEET_DATE=new Date("2027-05-02T14:00:00+05:30");
-function tick(){let d=NEET_DATE-new Date();if(d<0)d=0;
+function tick(){
+ let d=NEET_DATE-new Date(); if(d<0)d=0;
  const v=[["Days",86400000],["Hrs",3600000],["Min",60000],["Sec",1000]];
- document.getElementById("cd").innerHTML=v.map(([n,m])=>{const x=Math.floor(d/m);d-=x*m;return `<div><b>${String(x).padStart(2,"0")}</b><span>${n}</span></div>`}).join("")}
-tick();setInterval(tick,1000);
+ document.getElementById("cd").innerHTML=v.map(([n,m])=>{
+  const x=Math.floor(d/m); d-=x*m;
+  return `<div><b>${String(x).padStart(2,"0")}</b><span>${n}</span></div>`;
+ }).join("");
+}
+tick(); setInterval(tick,1000);
 
-/* ---------- Stars ---------- */
+/* ========== STARS + SNOW ========== */
 const st=document.getElementById("stars");
 for(let i=0;i<45;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.top=Math.random()*70+"%";s.style.animationDelay=Math.random()*3+"s";st.appendChild(s)}
-
-/* ---------- Seasons: falling particles + palette ---------- */
-const cv=document.getElementById("snow"),cx=cv.getContext("2d");let W,H;
+const cv=document.getElementById("snow"),cx=cv.getContext("2d");let W,H,fl=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
-const SEA={winter:{n:110,t:"snow"},autumn:{n:45,t:"leaf",c:["#ff8c1a","#d9480f","#c92a2a","#e8a317","#8b4513"]},spring:{n:55,t:"petal",c:["#ffb7d5","#ff8fb8","#ffd6e7","#f9a8d4"]},monsoon:{n:140,t:"rain"}};
-let season="winter";try{season=localStorage.getItem("skSeason")||"winter"}catch(e){}
-if(!SEA[season])season="winter";
-let P=[];
-function mk(first){const S=SEA[season];return{x:Math.random()*W,y:first?Math.random()*H:-20,r:Math.random()*3+1,s:Math.random()+.5,d:Math.random()*6.28,a:Math.random()*6.28,va:(Math.random()-.5)*.06,c:S.c?S.c[Math.floor(Math.random()*S.c.length)]:"rgba(255,255,255,.85)"}}
-function setSeason(k){season=k;document.documentElement.dataset.season=k;try{localStorage.setItem("skSeason",k)}catch(e){}
- P=[];for(let i=0;i<SEA[k].n;i++)P.push(mk(true));document.querySelectorAll(".seas button").forEach(x=>x.classList.toggle("on",x.dataset.s===k))}
-document.querySelector(".seas").onclick=e=>{const x=e.target.closest("button");if(x)setSeason(x.dataset.s)};
-setSeason(season);
-(function loop(){cx.clearRect(0,0,W,H);const t=SEA[season].t;
- P.forEach(p=>{p.d+=.01;p.a+=p.va;
-  if(t==="rain"){p.y+=p.s*9+6;p.x-=1.2;cx.strokeStyle="rgba(180,220,255,.5)";cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+2,p.y-14);cx.stroke()}
-  else if(t==="snow"){p.y+=p.s;p.x+=Math.sin(p.d)*.6;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
-  else{p.y+=p.s*1.1;p.x+=Math.sin(p.d)*1.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.beginPath();cx.ellipse(0,0,t==="leaf"?p.r*3.2+3:p.r*2+2,t==="leaf"?p.r*1.6+1.5:p.r+1.5,0,0,7);cx.fill();cx.restore()}
-  if(p.y>H+20||p.x<-20)Object.assign(p,mk(false))});
- requestAnimationFrame(loop)})();
+for(let i=0;i<110;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*1+.4,d:Math.random()*Math.PI*2});
+(function snow(){cx.clearRect(0,0,W,H);cx.fillStyle="rgba(255,255,255,.85)";
+ fl.forEach(f=>{f.d+=.01;f.y+=f.s;f.x+=Math.sin(f.d)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}
+  cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()});requestAnimationFrame(snow)})();
 
-/* ---------- Lofi mode (soft generated chords, no audio files) ---------- */
+/* ========== LOFI ========== */
 let ac,timer,on=false;
 const chords=[[220,277,329,415],[196,247,294,370],[175,220,262,330],[196,247,294,392]];let ci=0;
 function play(){const t=ac.currentTime;chords[ci++%4].forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();
@@ -341,83 +329,175 @@ function toggleLofi(){const b=document.getElementById("lofi");
  else{clearInterval(timer);on=false;b.classList.remove("on");b.textContent="🎧 Lofi mode: Off"}}
 const lb=document.getElementById("lofi");lb.onclick=toggleLofi;lb.onkeydown=e=>{if(e.key==="Enter")toggleLofi()};
 
-/* ---------- Live trending news (Google News RSS, auto-refresh) ---------- */
+/* ========== LIVE NEWS FETCH (Google + GDELT) ========== */
 const TOPICS=[
- {k:"NEET",i:"🩺",n:"NEET UG",q:'NEET UG 2027'},
- {k:"Nursing",i:"💉",n:"Nursing",q:'nursing entrance CNET OR "BSc Nursing" OR "AIIMS nursing"'},
- {k:"Paramedical",i:"🚑",n:"Paramedical",q:'paramedical admission OR "AIIMS paramedical" OR "BSc paramedical"'}];
-let trend={};
+ {k:"NEET",i:"🩺",n:"NEET UG",q:'"NEET UG" OR "NEET 2026" OR "NEET 2027"'},
+ {k:"Nursing",i:"💉",n:"Nursing",q:'"BSc Nursing" OR "nursing entrance" OR CNET'},
+ {k:"AIIMS",i:"🏥",n:"AIIMS",q:'"AIIMS BSc" OR "AIIMS paramedical" OR "AIIMS admission"'},
+ {k:"Paramedical",i:"🚑",n:"Paramedical",q:'"paramedical admission" OR "BSc paramedical"'}
+];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https?:\/\//i.test(u)?u:"#";
 function pd(d){if(!d)return 0;const m=/^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)$/.exec(d);return new Date(m?m[1]+"T"+m[2]+"Z":d).getTime()||0}
 function ago(t){if(!t)return"";const m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+" min ago":m<1440?Math.round(m/60)+" hr ago":Math.round(m/1440)+" day ago"}
-async function tfetch(u){const c=new AbortController();const id=setTimeout(()=>c.abort(),9000);try{return await fetch(u,{signal:c.signal})}finally{clearTimeout(id)}}
-async function getFeed(q){
+async function tfetch(u){const c=new AbortController();const id=setTimeout(()=>c.abort(),12000);try{return await fetch(u,{signal:c.signal})}finally{clearTimeout(id)}}
+
+function parseGDELTDate(s){
+ if(!s)return 0;
+ const m=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(s);
+ return m?new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`).getTime():0;
+}
+
+async function getGoogle(q){
  const rss="https://news.google.com/rss/search?q="+encodeURIComponent(q+" when:30d")+"&hl=en-IN&gl=IN&ceid=IN:en";
- try{const r=await tfetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss));const j=await r.json();
-  if(j.status==="ok"&&j.items&&j.items.length)return j.items.map(i=>({t:i.title,l:i.link,d:pd(i.pubDate)}))}catch(e){}
- try{const r=await tfetch("https://api.allorigins.win/raw?url="+encodeURIComponent(rss));const x=new DOMParser().parseFromString(await r.text(),"text/xml");
-  const a=[...x.querySelectorAll("item")].map(i=>({t:i.querySelector("title").textContent,l:i.querySelector("link").textContent,d:pd(i.querySelector("pubDate")&&i.querySelector("pubDate").textContent)}));
-  if(a.length)return a}catch(e){}
- return null}
+ try{
+  const r=await tfetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss));
+  const j=await r.json();
+  if(j.status==="ok"&&j.items&&j.items.length)return j.items.map(i=>({t:i.title,l:i.link,d:pd(i.pubDate)}));
+ }catch(e){}
+ try{
+  const r=await tfetch("https://api.allorigins.win/raw?url="+encodeURIComponent(rss));
+  const x=new DOMParser().parseFromString(await r.text(),"text/xml");
+  return [...x.querySelectorAll("item")].map(i=>({
+   t:i.querySelector("title").textContent,
+   l:i.querySelector("link").textContent,
+   d:pd(i.querySelector("pubDate")&&i.querySelector("pubDate").textContent)
+  }));
+ }catch(e){return []}
+}
+
+async function getGDELT(q){
+ const url="https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(q)+"&mode=artlist&format=json&maxrecords=10&sort=datedesc";
+ try{
+  const r=await tfetch(url); const j=await r.json();
+  return (j.articles||[]).map(a=>({t:a.title,l:a.url,d:parseGDELTDate(a.seendate)}));
+ }catch(e){
+  try{
+   const r=await tfetch("https://api.allorigins.win/raw?url="+encodeURIComponent(url));
+   const j=JSON.parse(await r.text());
+   return (j.articles||[]).map(a=>({t:a.title,l:a.url,d:parseGDELTDate(a.seendate)}));
+  }catch(e2){return []}
+ }
+}
+
+async function getAllForTopic(q){
+ const [g,gg]=await Promise.all([getGoogle(q),getGDELT(q)]);
+ const combined=[...(g||[]),...gg];
+ const seen=new Set();
+ return combined.filter(x=>{
+  if(!x.t||!x.l)return false;
+  const k=x.t.toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,40);
+  if(seen.has(k))return false;
+  seen.add(k); return true;
+ }).sort((a,b)=>b.d-a.d);
+}
+
 function renderTrend(note){
- document.getElementById("tgrid").innerHTML=TOPICS.map(o=>{const a=trend[o.k];
-  const body=!a?'<div class="ld">Loading…</div>':!a.length?'<div class="ld">Abhi koi news nahi mili. Official site check karein.</div>':
-   a.map(x=>{const p=x.t.lastIndexOf(" - ");const ti=p>0?x.t.slice(0,p):x.t;const so=p>0?x.t.slice(p+3):"";
-    return `<a href="${esc(safe(x.l))}" target="_blank" rel="noopener noreferrer">${esc(ti)}<small>${esc(so)}${so&&x.d?" • ":""}${ago(x.d)}</small></a>`}).join("");
-  return `<div class="tp"><h3>${o.i} ${o.n}</h3>${body}</div>`}).join("");
+ document.getElementById("tgrid").innerHTML=TOPICS.map(o=>{
+  const a=trend[o.k];
+  const body=!a?'<div class="ld">Loading…</div>':
+   !a.length?'<div class="ld">Abhi koi news nahi mili. Official site check karein.</div>':
+   a.slice(0,5).map(x=>{
+    const p=x.t.lastIndexOf(" - ");
+    const ti=p>0?x.t.slice(0,p):x.t;
+    const so=p>0?x.t.slice(p+3):"";
+    return `<a href="${esc(safe(x.l))}" target="_blank" rel="noopener">${esc(ti)}<small>${esc(so)}${so&&x.d?" • ":""}${ago(x.d)}</small></a>`;
+   }).join("");
+  return `<div class="tp"><h3>${o.i} ${o.n}</h3>${body}</div>`;
+ }).join("");
  document.getElementById("upd").textContent=note;
  const all=[].concat(...TOPICS.map(o=>(trend[o.k]||[]).slice(0,2))).map(x=>"🔔 "+x.t);
  if(all.length)document.getElementById("tkr").textContent=all.join("   •   ");
 }
-async function loadTrend(){
- let cache={};try{cache=JSON.parse(localStorage.getItem("skTrend")||"{}")}catch(e){}
- if(cache.data&&!Object.keys(trend).length){trend=cache.data;renderTrend("Showing saved headlines, refreshing…")}else renderTrend("Loading latest headlines…");
- const res=await Promise.all(TOPICS.map(o=>getFeed(o.q)));
- let ok=0;
- TOPICS.forEach((o,i)=>{if(res[i]){trend[o.k]=res[i].sort((a,b)=>b.d-a.d).slice(0,5);ok++}else if(!trend[o.k])trend[o.k]=[]});
- const t=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
- if(ok){try{localStorage.setItem("skTrend",JSON.stringify({data:trend,t:Date.now()}))}catch(e){}renderTrend("Updated at "+t+" • auto-refreshes every 10 minutes • Source: Google News")}
- else renderTrend("Live news abhi load nahi ho payi. Thodi der baad try karein ya official websites dekhein.");
-}
-loadTrend();setInterval(loadTrend,600000);
 
-/* ---------- SK Assistant (rule-based, limited topics) ---------- */
-const TG='<a href="https://t.me/sahilmini_769" target="_blank" rel="noopener">@sahilmini_769</a>';
+function rebuildLiveNews(){
+ const seen=new Set(); liveNews=[];
+ Object.entries(trend).forEach(([cat,items])=>{
+  (items||[]).forEach(item=>{
+   const key=(item.t||"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,40);
+   if(!key||seen.has(key))return;
+   seen.add(key);
+   const parts=(item.t||"").split(" - ");
+   const title=parts[0];
+   const source=parts.length>1?parts[parts.length-1]:"Google News";
+   liveNews.push({
+    category:cat, title:title,
+    description:"Source: "+source+(item.d?" • "+new Date(item.d).toLocaleDateString("en-IN"):""),
+    date:item.d?new Date(item.d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"Recent",
+    link:item.l,
+    isNew:item.d&&(Date.now()-item.d<86400000)
+   });
+  });
+ });
+ liveNews.sort((a,b)=>(b.isNew?1:0)-(a.isNew?1:0));
+ searchNews();
+}
+
+async function loadTrend(){
+ let cache={};
+ try{cache=JSON.parse(localStorage.getItem("skTrend")||"{}")}catch(e){}
+ if(cache.data&&!Object.keys(trend).length){
+  trend=cache.data; renderTrend("Saved headlines dikha rahe hain, refresh ho raha hai…"); rebuildLiveNews();
+ }else{renderTrend("Loading latest headlines…")}
+
+ let ok=0;
+ const res=await Promise.all(TOPICS.map(o=>getAllForTopic(o.q)));
+ TOPICS.forEach((o,i)=>{
+  if(res[i]&&res[i].length){trend[o.k]=res[i].slice(0,5); ok++}
+  else if(!trend[o.k])trend[o.k]=[];
+ });
+
+ const t=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+ if(ok){
+  try{localStorage.setItem("skTrend",JSON.stringify({data:trend,t:Date.now()}))}catch(e){}
+  renderTrend("Updated at "+t+" • auto-refresh every 10 min • Sources: Google News + GDELT");
+ }else{
+  renderTrend("Live news abhi load nahi ho payi. 10 min baad try karein ya Official Portals dekhein.");
+ }
+ rebuildLiveNews();
+}
+loadTrend(); setInterval(loadTrend,600000);
+
+/* ========== CHATBOT ========== */
+const TG='<a href="https://t.me/sahilmini_769" target="_blank">@sahilmini_769</a>';
 const cm=document.getElementById("cm"),chat=document.getElementById("chat");
 function say(h,c){const d=document.createElement("div");d.className=c;d.innerHTML=h;cm.appendChild(d);cm.scrollTop=cm.scrollHeight}
-function topNews(){const parts=TOPICS.map(o=>{const a=(trend[o.k]||[]).slice(0,2);return a.length?`<b>${o.i} ${o.n}</b><br>`+a.map(x=>`• <a href="${esc(safe(x.l))}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join("<br>"):""}).filter(Boolean);
- return parts.length?"Ye hain abhi ki trending khabrein:<br><br>"+parts.join("<br><br>"):"Live news abhi load ho rahi hai. Thodi der baad poochiye, ya upar Trending section dekhiye."}
+function topNews(){
+ const parts=TOPICS.map(o=>{
+  const a=(trend[o.k]||[]).slice(0,2);
+  return a.length?`<b>${o.i} ${o.n}</b><br>`+a.map(x=>`• <a href="${esc(safe(x.l))}" target="_blank">${esc(x.t)}</a>`).join("<br>"):"";
+ }).filter(Boolean);
+ return parts.length?"Ye hain abhi ki trending khabrein:<br><br>"+parts.join("<br><br>"):"Live news load ho rahi hai. Thodi der baad poochiye.";
+}
 const M=[
- [/who (made|built|created)|kisne|banaya|banayi|creator|owner|developer|admin|about (this )?(site|website)|sahil/,()=>`Ye website <b>Sahil Khan</b> ne banayi hai. 👑 NEET, Nursing aur Paramedical aspirants ke liye. Unse judne ke liye Telegram: ${TG}`],
- [/issue|problem|error|bug|help|support|contact|complain|dm\b|telegram|\btg\b|\bid\b|sampark|dikkat|nahi chal|not working/,()=>`Agar website mein koi bhi issue ya problem aaye, to seedha Sahil Khan ko Telegram par DM karein: ${TG}. Problem likhkar screenshot bhejenge to jaldi solve hogi.`],
- [/news|latest|trending|update|notification|khabar/,topNews],
- [/countdown|date|kab|when|exam day/,()=>{const d=Math.max(0,Math.ceil((NEET_DATE-new Date())/864e5));return `Website ke countdown ke hisaab se NEET UG 2027 mein lagbhag <b>${d} din</b> hain. Ye expected date hai, pakki date NTA ki official site par check karein: <a href="https://neet.nta.nic.in/" target="_blank" rel="noopener">neet.nta.nic.in</a>`}],
- [/neet/,()=>`NEET UG ko NTA conduct karta hai, MBBS/BDS/AYUSH admission ke liye. Application aur dates sirf official site par dekhein: <a href="https://neet.nta.nic.in/" target="_blank" rel="noopener">neet.nta.nic.in</a>. Live khabrein upar Trending mein hain.`],
- [/nursing|cnet|bsc|b\.sc/,()=>`Nursing ke liye state-wise exams hote hain (jaise UP CNET) aur AIIMS BSc Nursing bhi hai. Is page par Nursing category mein official links hain. Council: <a href="https://indiannursingcouncil.org/" target="_blank" rel="noopener">indiannursingcouncil.org</a>`],
- [/aiims/,()=>`AIIMS ke BSc Nursing aur Paramedical updates ke liye official site: <a href="https://aiimsexams.ac.in/" target="_blank" rel="noopener">aiimsexams.ac.in</a>. Yahan AIIMS category mein bhi card hai.`],
- [/paramedical|para\b|mlt|radiology/,()=>`Paramedical courses (jaise MLT, radiology, OT technician) ke liye AIIMS aur state-level entrance hote hain. Paramedical category aur Trending section dekhiye, aur dates official site par verify karein.`],
- [/feature|how|use|save|star|share|lofi|snow|music/,()=>`Features: ⭐ Save, ↗ Share, search, category filter, live trending news, NEET countdown, aur 🎧 Lofi mode. Kuch samajh na aaye to DM: ${TG}`],
- [/thank|shukriya|thx/,()=>"Aapka swagat hai! 😊 Aur kuch poochna ho to bataiye."],
- [/\bhi\b|hello|hey|namaste|salam/,()=>"Namaste! 👑 Main SK Assistant hoon. Is website, Sahil Khan, aur NEET/Nursing/Paramedical updates ke baare mein bata sakta hoon."]];
+ [/who|kisne|banaya|creator|owner|sahil/,()=>`Ye website <b>Sahil Khan</b> ne banayi hai. 👑 Telegram: ${TG}`],
+ [/issue|problem|error|bug|help|contact|dm|telegram|dikkat/,()=>`Issue ho to Sahil Khan ko Telegram par DM karein: ${TG}`],
+ [/news|latest|trending|update|khabar/,topNews],
+ [/countdown|date|kab|when/,()=>{const d=Math.max(0,Math.ceil((NEET_DATE-new Date())/864e5));return `NEET UG 2027 mein lagbhag <b>${d} din</b> hain. Official date NTA pe check karein: <a href="https://neet.nta.nic.in/" target="_blank">neet.nta.nic.in</a>`}],
+ [/neet/,()=>`NEET UG NTA conduct karta hai. Official: <a href="https://neet.nta.nic.in/" target="_blank">neet.nta.nic.in</a>`],
+ [/nursing|cnet|bsc/,()=>`Nursing ke liye UP CNET aur AIIMS BSc. Council: <a href="https://indiannursingcouncil.org/" target="_blank">indiannursingcouncil.org</a>`],
+ [/aiims/,()=>`AIIMS updates: <a href="https://aiimsexams.ac.in/" target="_blank">aiimsexams.ac.in</a>`],
+ [/paramedical|mlt|radiology/,()=>`Paramedical courses (MLT, radiology, OT tech) – AIIMS aur state entrances. Official site check karein.`],
+ [/feature|how|use|save|share|lofi/,()=>`Features: ⭐ Save, ↗ Share, search, category filter, live trending news, NEET countdown, 🎧 Lofi mode.`],
+ [/thank|shukriya/,()=>"Aapka swagat hai! 😊"],
+ [/\bhi\b|hello|hey|namaste/,()=>"Namaste! 👑 Main SK Assistant hoon. NEET/Nursing/Paramedical aur is website ke baare mein pooch sakte hain."]
+];
 function reply(q){const l=q.toLowerCase();for(const [re,f] of M)if(re.test(l))return f();
- return `Main sirf is website, Sahil Khan aur NEET/Nursing/AIIMS/Paramedical updates ke baare mein bata sakta hoon. Baaki sawalon ke liye Sahil ko DM karein: ${TG}`}
-const AI_URL="/.netlify/functions/chat";let hist=[];
-const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/@sahilmini_769/g,TG).replace(/\n/g,"<br>");
-async function ask(q){q=q.trim().slice(0,400);if(!q)return;say(esc(q),"u");
- const t=document.createElement("div");t.className="b";t.textContent="✍️ Soch raha hoon…";cm.appendChild(t);cm.scrollTop=cm.scrollHeight;
- try{const ctx=TOPICS.map(o=>o.n+": "+(trend[o.k]||[]).slice(0,3).map(x=>x.t).join(" | ")).join("\n");
-  const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.concat([{role:"user",content:q}]).slice(-8),news:ctx.slice(0,1500)})});
-  if(!r.ok)throw 0;const j=await r.json();if(!j.reply)throw 0;
-  t.innerHTML=fmt(j.reply);hist.push({role:"user",content:q},{role:"assistant",content:j.reply});hist=hist.slice(-8)}
- catch(e){t.innerHTML=reply(q)}
- cm.scrollTop=cm.scrollHeight}
+ return `Main sirf is website aur NEET/Nursing/AIIMS/Paramedical updates ke baare mein bata sakta hoon. Baaki ke liye Sahil ko DM: ${TG}`}
+function ask(q){q=q.trim();if(!q)return;say(esc(q),"u");setTimeout(()=>say(reply(q),"b"),350)}
 document.getElementById("chips").innerHTML=["Latest news","Website kisne banayi?","Issue hai","NEET countdown"].map(t=>`<button type="button">${t}</button>`).join("");
 document.getElementById("chips").onclick=e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)};
 document.getElementById("cf").onsubmit=e=>{e.preventDefault();const i=document.getElementById("ci");ask(i.value);i.value=""};
 let greeted=false;
-function toggleChat(){chat.hidden=!chat.hidden;if(!chat.hidden&&!greeted){greeted=true;say("Namaste! 👑 Main <b>SK Assistant</b> hoon. Ye website <b>Sahil Khan</b> ne banayi hai. Main NEET, Nursing, Paramedical updates aur website ke baare mein madad kar sakta hoon.","b")}}
+function toggleChat(){chat.hidden=!chat.hidden;if(!chat.hidden&&!greeted){greeted=true;say("Namaste! 👑 Main <b>SK Assistant</b> hoon. Ye website <b>Sahil Khan</b> ne banayi hai. NEET, Nursing, Paramedical updates aur website ke baare mein madad kar sakta hoon.","b")}}
 document.getElementById("chatFab").onclick=toggleChat;document.getElementById("chatX").onclick=toggleChat;
+
+/* ========== INIT ========== */
+bindGrid("officialGrid");
+bindGrid("newsGrid");
+displayOfficial();
+persist();
+searchNews();
 </script>
 </body>
 </html>
